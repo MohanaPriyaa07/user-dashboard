@@ -1,0 +1,52 @@
+<form class="user-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="form-body">
+    <!-- Name -->
+    <div class="form-group" [class.has-error]="getError('name')">
+      <label for="name">Full Name</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="e.g. Jane Doe"
+        autocomplete="off"
+      />
+      <span class="error-msg" *ngIf="getError('name')">{{ getError('name') }}</span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group" [class.has-error]="getError('email')">
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="e.g. jane@example.com"
+        autocomplete="off"
+      />
+      <span class="error-msg" *ngIf="getError('email')">{{ getError('email') }}</span>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group" [class.has-error]="getError('role')">
+      <label for="role">Role</label>
+      <div class="select-wrap">
+        <select id="role" formControlName="role">
+          <option value="" disabled>Select a role</option>
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+        <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+      <span class="error-msg" *ngIf="getError('role')">{{ getError('role') }}</span>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <button type="button" class="btn-cancel" (click)="onClose()">Cancel</button>
+    <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting" class="spinner-sm"></span>
+      {{ isSubmitting ? 'Adding...' : 'Add User' }}
+    </button>
+  </div>
+</form>
